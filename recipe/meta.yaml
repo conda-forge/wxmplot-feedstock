@@ -1,5 +1,5 @@
 {% set name = "wxmplot" %}
-{% set version = "2026.2,1" %}
+{% set version = "2026.2.1" %}
 
 package:
   name: {{ name|lower }}
@@ -11,7 +11,7 @@ source:
 
 build:
   noarch: python
-  number: 0
+  number: 1
   script: {{ PYTHON }} -m pip install . -vv --no-build-isolation
 
 requirements:
