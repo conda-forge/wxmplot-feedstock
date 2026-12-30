@@ -1,5 +1,5 @@
 {% set name = "wxmplot" %}
-{% set version = "2026.2.1" %}
+{% set version = "2026.3.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 0f47519fb9d1b63555b5ccd5e4b52388db7fdf81748bb842ad57adc81bac7b30
+  sha256: cfd6234f2820ba8c2485fb61ca76a1d6d1ac88832d5245625bbd070a1843f26d
 
 build:
   noarch: python
