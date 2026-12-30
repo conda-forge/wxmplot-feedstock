@@ -43,6 +43,8 @@ test:
     - pip
   imports:
     - wxmplot
+  commands:
+    - pip check
 
 about:
   home: https://newville.github.io/wxmplot
