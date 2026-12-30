@@ -1,6 +1,5 @@
 {% set name = "wxmplot" %}
 {% set version = "2026.2,1" %}
-{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
@@ -17,7 +16,7 @@ build:
 
 requirements:
   host:
-    - python >={{ python_min }}
+    - python {{ python_min }}
     - pip
     - setuptools >=45
     - wheel
@@ -37,6 +36,9 @@ requirements:
     - Pillow >=7.0
 
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
   imports:
     - wxmplot
 
