@@ -1,6 +1,5 @@
 {% set name = "wxmplot" %}
-{% set version = "2026.2,1" %}
-{% set python_min = "3.11" %}
+{% set version = "2026.3.0" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 0f47519fb9d1b63555b5ccd5e4b52388db7fdf81748bb842ad57adc81bac7b30
+  sha256: cfd6234f2820ba8c2485fb61ca76a1d6d1ac88832d5245625bbd070a1843f26d
 
 build:
   noarch: python
@@ -17,28 +16,35 @@ build:
 
 requirements:
   host:
-    - python >={{ python_min }}
+    - python {{ python_min }}
     - pip
     - setuptools >=45
-    - wheel
     - setuptools_scm >=6.2
+    - wheel
   run:
     - python >={{ python_min }}
-    - setuptools
-    - setuptools-scm
-    - matplotlib-base >=3.10
-    - pytz >=2025.2
-    - numpy >=2
-    - pyyaml >=5.0
     - darkdetect
+    - matplotlib-base >=3.10
+    - numpy >=2
+    - pillow >=7.0
+    - pyopengl >=3.1.10
+    - pyopengl-accelerate >=3.1.10
+    - pyshortcuts >=1.9.8
+    - pytz >=2025.2
+    - pyyaml >=5.0
+    - tifffile
+    - vispy >=0.16.2
     - wxpython >=4.2.3
     - wxutils >=2026.3.0
-    - pyshortcuts >=1.9.8
-    - Pillow >=7.0
 
 test:
+  requires:
+    - python {{ python_min }}
+    - pip
   imports:
     - wxmplot
+  commands:
+    - pip check
 
 about:
   home: https://newville.github.io/wxmplot
